@@ -19,7 +19,8 @@ enum CLIOption {
 	OptInvalid,
 	OptQuit,
 	OptHelp,
-	OptSearch
+	OptSearch,
+	OptUpdate
 };
 
 CLIOption resolveCLIOpt(std::string input) {
@@ -30,22 +31,24 @@ CLIOption resolveCLIOpt(std::string input) {
 			case 'q': return OptQuit;
 			case 'h': return OptHelp;
 			case 's': return OptSearch;
+			case 'u': return OptUpdate;
 			default: return OptInvalid;
 		}
 	}
 	if (input == "quit") return OptQuit;
 	if (input == "help") return OptHelp;
 	if (input == "search") return OptSearch;
+	if (input == "update") return OptUpdate;
 	return OptInvalid;
 }
 
-void YandereCLI::sync_db() {
+void YandereCLI::sync_db(bool force) {
 	std::time_t last_sync = yandereDB.last_sync_end();
 	std::time_t today = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
 
 	auto diff = std::difftime(today, last_sync);
-	if (diff > day_seconds) {
-		if (last_sync != (time_t)(0)) {
+	if (diff > day_seconds || force) {
+		if (last_sync != (time_t)(0) && !force) {
 			std::cout << "Old database backup, update now? (y/n)" << std::endl;
 			char res;
 			std::cin >> res;
@@ -187,7 +190,7 @@ void YandereCLI::search(std::vector<std::string> args) {
 }
 
 void YandereCLI::run_interactive() {
-	sync_db();
+	sync_db(false);
 
 	std::cout << "Type '\\h' or 'help' to display available commands" << std::endl;
 	bool quit = false;
@@ -239,6 +242,10 @@ bool YandereCLI::run(std::vector<std::string> args) {
 		}
 		case OptSearch: {
 			search(args);
+			break;
+		}
+		case OptUpdate: {
+			sync_db(true);
 			break;
 		}
 		case OptQuit: return true;

@@ -7,7 +7,7 @@ private:
 	YandereDB yandereDB;
 	YandereScraper yandereScraper;
 
-	void sync_db();
+	void sync_db(bool force);
 	void search(std::vector<std::string> args);
 
 public:
