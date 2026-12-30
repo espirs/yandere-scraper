@@ -51,4 +51,4 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: espirs/yanderescraper:latest
+          tags: ghcr.io/espirs/yanderescraper:latest
