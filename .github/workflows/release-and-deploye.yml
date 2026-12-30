@@ -36,6 +36,9 @@ jobs:
   docker:
     name: Docker Build and Push to ghcr.io
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packagase: write
     steps:
       - name: Login to ghcr.io
         uses: docker/login-action@v1
