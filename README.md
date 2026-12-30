@@ -10,8 +10,8 @@ The project requires the libraries `libxml`, `libcurl` and `libpq`, check how to
 
 The project uses CMake as the build system, so the project can easily be built with:
 ```bash
-mkdir build;
-cmake -S . -B build;
+mkdir build
+cmake -S . -B build
 ```
 
 ## Run
@@ -38,3 +38,8 @@ env (cat ./docker/.env | xargs) build/yandere_scraper
 ```
 
 Once in the CLI application, you can type '\h' or 'help' to get a list of commands.
+
+To run the CLI interactively directly from the docker image without building it locally, run the following command in the `./docker` directory:
+```bash
+docker compose run -t yandere_scraper
+```
