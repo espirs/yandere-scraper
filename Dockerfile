@@ -1,4 +1,4 @@
-FROM debian:13-slim
+FROM debian:13-slim AS build
 
 RUN apt-get update
 RUN apt-get install -y cmake make g++ libxml2-dev libcurl4-gnutls-dev libpq-dev
@@ -10,4 +10,11 @@ RUN mkdir build && \
 	cmake -S . -B build && \
 	make -C build
 
-ENTRYPOINT ["/src/build/yandere_scraper"]
+FROM debian:13-slim
+
+RUN apt-get update
+RUN apt-get install -y libxml2-dev libcurl4-gnutls-dev libpq-dev
+
+COPY --from=build /src/build/yandere_scraper yandere_scraper
+
+ENTRYPOINT ["./yandere_scraper update"]
