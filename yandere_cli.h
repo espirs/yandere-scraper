@@ -14,7 +14,8 @@ public:
 	YandereCLI(std::string base_url);
 	~YandereCLI();
 	
-	void run();
+	void run_interactive();
+	bool run(std::vector<std::string> args);
 };
 
 }

@@ -186,64 +186,68 @@ void YandereCLI::search(std::vector<std::string> args) {
 	}
 }
 
-void YandereCLI::run() {
+void YandereCLI::run_interactive() {
 	sync_db();
 
 	std::cout << "Type '\\h' or 'help' to display available commands" << std::endl;
-	CLIOption opt = OptEmpty;
-	do {
+	bool quit = false;
+	while (!quit) {
 		std::cout << "> ";
 		std::string input;
 		std::getline(std::cin, input);
 		std::istringstream istream(input);
 		std::vector<std::string> args{std::istream_iterator<std::string>(istream),{}};
+		quit = run(args);
+	}
 
-		int argc = args.size();
-		if (argc == 0) continue;
-		opt = resolveCLIOpt(args[0]);
+}
 
-		switch (opt) {
-			case OptHelp: {
-				if (argc > 1 && resolveCLIOpt(args[1]) == OptSearch) {
-					std::cout << "search - query the database for every entry that matches a set of parameters" << std::endl;
-					std::cout << std::endl;
-					std::cout << "Examples:" << std::endl;
-					std::cout << "\tsearch - 200 puddles" << std::endl;
-					std::cout << "\t\\s -id :2026-09-27 \"200 puddles\" -n blood" << std::endl;
-					std::cout << "\t\\s -d 2026-01-01:2026-09-27 -i 200 -i puddles -n blood" << std::endl;
-					std::cout << std::endl;
-					std::cout << "The first set of parameters define the global configuration for the query, while every subsequent set of options only applies to the following (required) string" << std::endl;
-					std::cout << "If no global parameter is intended to be passed, use '-' with no following option" << std::endl;
-					std::cout << std::endl;
-					std::cout << "Usage:\tsearch [options] [[options] string]..." << std::endl;
-					std::cout << std::endl;
-					std::cout << "Global query options:" << std::endl;
-					std::cout << " -i                 : treat every string as case-insensitive" << std::endl;
-					std::cout << " -d [start]:[end]   : provide a start and end date (both inclusive) as a filter for the entries" << std::endl;
-					std::cout << "                      both start and end are optional and must follow ISO 8601 standard" << std::endl;
-					std::cout << std::endl;
-					std::cout << "Query string options:" << std::endl;
-					std::cout << " -i                 : treat the next string as case-insensitive" << std::endl;
-					std::cout << " -n                 : exclude entries containing the next string" << std::endl;
-					std::cout << std::endl;
-				} else {
-					std::cout << " \\h | help:    show this message" << std::endl;
-					std::cout << " \\q | quit:    quit the CLI application" << std::endl;
-					std::cout << " \\s | search:  query the database. type 'help search' for more info" << std::endl;
-				}
-				break;
-			}
-			case OptSearch: {
-				search(args);
-				break;
-			}
-			default: {
+bool YandereCLI::run(std::vector<std::string> args) {
+	int argc = args.size();
+	if (argc == 0) return false;
+
+	switch (resolveCLIOpt(args[0])) {
+		case OptHelp: {
+			if (argc > 1 && resolveCLIOpt(args[1]) == OptSearch) {
+				std::cout << "search - query the database for every entry that matches a set of parameters" << std::endl;
 				std::cout << std::endl;
-				break;
+				std::cout << "Examples:" << std::endl;
+				std::cout << "\tsearch - 200 puddles" << std::endl;
+				std::cout << "\t\\s -id :2026-09-27 \"200 puddles\" -n blood" << std::endl;
+				std::cout << "\t\\s -d 2026-01-01:2026-09-27 -i 200 -i puddles -n blood" << std::endl;
+				std::cout << std::endl;
+				std::cout << "The first set of parameters define the global configuration for the query, while every subsequent set of options only applies to the following (required) string" << std::endl;
+				std::cout << "If no global parameter is intended to be passed, use '-' with no following option" << std::endl;
+				std::cout << std::endl;
+				std::cout << "Usage:\tsearch [options] [[options] string]..." << std::endl;
+				std::cout << std::endl;
+				std::cout << "Global query options:" << std::endl;
+				std::cout << " -i                 : treat every string as case-insensitive" << std::endl;
+				std::cout << " -d [start]:[end]   : provide a start and end date (both inclusive) as a filter for the entries" << std::endl;
+				std::cout << "                      both start and end are optional and must follow ISO 8601 standard" << std::endl;
+				std::cout << std::endl;
+				std::cout << "Query string options:" << std::endl;
+				std::cout << " -i                 : treat the next string as case-insensitive" << std::endl;
+				std::cout << " -n                 : exclude entries containing the next string" << std::endl;
+				std::cout << std::endl;
+			} else {
+				std::cout << " \\h | help:    show this message" << std::endl;
+				std::cout << " \\q | quit:    quit the CLI application" << std::endl;
+				std::cout << " \\s | search:  query the database. type 'help search' for more info" << std::endl;
 			}
+			break;
 		}
-	} while (opt != OptQuit);
-
+		case OptSearch: {
+			search(args);
+			break;
+		}
+		case OptQuit: return true;
+		default: {
+			std::cout << std::endl;
+			break;
+		}
+	}
+	return false;
 }
 
 }

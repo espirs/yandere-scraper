@@ -3,12 +3,21 @@
 #include <iostream>
 
 
-constexpr double day_seconds = 60 * 60 * 24.;
-
 int main(int argc, char **argv)
-{
+{	
 	ynd::YandereCLI yandere_cli("https://yanderedev.wordpress.com");
-	yandere_cli.run();
+
+	if (argc > 1) {
+		std::vector<std::string> args;
+		args.reserve(argc - 1);
+		for (int i = 1; i < argc; ++i) {
+			args.emplace_back(argv[i]);
+		}
+
+		yandere_cli.run(args);
+	} else {
+		yandere_cli.run_interactive();
+	}
 
 	return EXIT_SUCCESS;
 }
