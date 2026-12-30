@@ -1,3 +1,0 @@
-/home/artale/projects/rand/yandere-scraper/build/CMakeFiles/yandere_scraper.dir
-/home/artale/projects/rand/yandere-scraper/build/CMakeFiles/edit_cache.dir
-/home/artale/projects/rand/yandere-scraper/build/CMakeFiles/rebuild_cache.dir

@@ -1,1 +1,0 @@
-/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/yandere_scraper.dir/link.d CMakeFiles/yandere_scraper.dir/main.cpp.o CMakeFiles/yandere_scraper.dir/yandere_scraper.cpp.o CMakeFiles/yandere_scraper.dir/yandere_db.cpp.o CMakeFiles/yandere_scraper.dir/yandere_cli.cpp.o -o yandere_scraper  -lcurl -lxml2 -lpq
