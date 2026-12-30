@@ -15,6 +15,7 @@ FROM debian:13-slim
 RUN apt-get update
 RUN apt-get install -y libxml2-dev libcurl4-gnutls-dev libpq-dev
 
+WORKDIR /src
 COPY --from=build /src/build/yandere_scraper yandere_scraper
 
-ENTRYPOINT ["./yandere_scraper update"]
+ENTRYPOINT ["/src/yandere_scraper"]

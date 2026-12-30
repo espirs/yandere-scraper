@@ -29,6 +29,7 @@ services:
 
   yandere_scraper:
     image: ghcr.io/espirs/yanderescraper:latest
+    entrypoint: /src/yandere_scraper update
     stdin_open: true
     tty: true
     environment:
