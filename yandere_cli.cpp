@@ -44,7 +44,7 @@ void YandereCLI::sync_db() {
 	std::time_t today = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
 
 	auto diff = std::difftime(today, last_sync);
-	if (diff > day_seconds || true) {
+	if (diff > day_seconds) {
 		if (last_sync != (time_t)(0)) {
 			std::cout << "Old database backup, update now? (y/n)" << std::endl;
 			char res;
